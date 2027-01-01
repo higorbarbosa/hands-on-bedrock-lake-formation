@@ -39,11 +39,11 @@ def lambda_handler(event, context):
         totals = [[c["VarCharValue"] for c in row["Data"]] for row in rows[1:]]
         result["totals"] = totals
         if mode == "summary":
-            prompt = "Em português, compare as vendas em reais por região. Use apenas estes pares [região, total]: " + json.dumps(totals)
+            prompt = "Em português, responda em uma frase curta. Qual região liderou as vendas e por quantos reais superou a segunda? Use apenas estes pares [região, total]: " + json.dumps(totals)
             reply = runtime.converse(
                 modelId="amazon.nova-lite-v1:0",
                 messages=[{"role": "user", "content": [{"text": prompt}]}],
-                inferenceConfig={"temperature": 0, "maxTokens": 150},
+                inferenceConfig={"temperature": 0, "maxTokens": 300},
             )
             result.update(bedrockCalled=True, summary=reply["output"]["message"]["content"][0]["text"])
     print(json.dumps({k: result[k] for k in ("test", "queryId", "state", "bedrockCalled")}))
