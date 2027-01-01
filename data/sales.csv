@@ -1,0 +1,6 @@
+order_id,customer_name,email,cpf,product,quantity,total_amount,region
+101,Demo A,a@example.invalid,CPF-A,Monitor,1,900,Sul
+102,Demo B,b@example.invalid,CPF-B,Mouse,2,100,Norte
+103,Demo C,c@example.invalid,CPF-C,Teclado,1,200,Sul
+104,Demo D,d@example.invalid,CPF-D,Monitor,1,900,Norte
+105,Demo E,e@example.invalid,CPF-E,Mouse,1,50,Sudeste
